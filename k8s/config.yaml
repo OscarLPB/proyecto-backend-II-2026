@@ -11,7 +11,7 @@ data:
   DB_SYNC: "false"
   SEED_ON_START: "false"
   DEMO: "true"
-  GEMINI_MODEL: "gemini-2.5-flash"
+  GEMINI_MODEL: "gemini-3.5-flash-lite"
   BREVO_FROM_NAME: "KatuStyle El Alto"
   FRONT_URL: "http://localhost:8080,http://localhost:5173,http://127.0.0.1:5173"
 ---

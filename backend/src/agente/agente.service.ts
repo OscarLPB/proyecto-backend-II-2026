@@ -43,7 +43,7 @@ export class AgenteService {
     const totalVentas = ventas.reduce((sum, v) => sum + Number(v.total), 0);
 
     const apiKey = this.config.get<string>('GEMINI_API_KEY')?.trim();
-    const modelo = this.config.get<string>('GEMINI_MODEL') || 'gemini-2.5-flash';
+    const modelo = this.config.get<string>('GEMINI_MODEL') || 'gemini-3.5-flash-lite';
 
     if (apiKey) {
       try {
@@ -113,7 +113,7 @@ export class AgenteService {
     const systemPrompt = [
       'Eres KatuBot, asistente inteligente oficial de la tienda de ropa KatuStyle (Calle 7 y Jorge Carrasco, El Alto, Bolivia).',
       `Estás conversando con ${ctx.nombreUsuario} (Rol: ${ctx.esAdmin ? 'ADMINISTRADOR' : 'VENDEDOR'}).`,
-      'Responde en español claro, directo y amable (máximo 180 palabras). Usa ÚNICAMENTE los datos reales adjuntos; no inventes precios, tallas ni colores.',
+      'Responde en español claro, directo y amable (máximo 180 palabras). Usa ÚNICAMENTE los datos reales adjuntos; no inventes precios, tallas ni colores. Usa texto plano limpio sin Markdown (no uses ** ni ###), con viñetas simples (•).',
       ctx.esAdmin
         ? 'Puedes mencionar costos de compra y márgenes porque el usuario es ADMINISTRADOR.'
         : 'NUNCA reveles costos de compra ni márgenes internos porque el usuario es VENDEDOR.',
@@ -138,7 +138,7 @@ export class AgenteService {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 450 },
+        generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
       }),
     });
 
