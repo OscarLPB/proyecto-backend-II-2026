@@ -117,7 +117,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="mt-6 pt-4 border-t border-[#B89B72]/30 px-2 flex items-center gap-2.5">
         <img src="/assets/logo2.jpeg" alt="KatuStyle" className="w-8 h-8 rounded object-contain border border-[#B89B72]/40 bg-white p-0.5" />
         <div className="text-[10px] leading-tight text-[#2B2627]/70">
-          <strong className="block text-[#4A1525]">Calle 2 La Ceja</strong>
+          <strong className="block text-[#4A1525]">Calle 7 y Jorge Carrasco</strong>
           <span>El Alto, La Paz</span>
         </div>
       </div>

@@ -23,7 +23,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onGoToCatalog, onGoToLogin }
 
           {/* Descripción corta de la tienda */}
           <p className="text-sm font-semibold text-[#2B2627] leading-relaxed border-l-3 border-[#7A283A] pl-3">
-            Tienda de ropa en El Alto (Calle 2, La Ceja). Chompas de angora o tejido clásico y poleras con encaje, guipur y pedrería en tallas Estándar, M y L.
+            Tienda de ropa en El Alto (Calle 7 y Jorge Carrasco). Chompas de angora o tejido clásico y poleras con encaje, guipur y pedrería en tallas Estándar, M y L.
           </p>
 
           <p className="text-xs text-[#2B2627]/70 leading-relaxed">
@@ -154,10 +154,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onGoToCatalog, onGoToLogin }
         <div className="rounded-xl border border-[#B89B72]/40 p-5 bg-white space-y-2 shadow-xs">
           <div className="flex items-center gap-2 text-[#7A283A]">
             <MapPin className="w-4 h-4 shrink-0" />
-            <h3 className="text-xs font-black uppercase tracking-wider">Ubicación en La Ceja</h3>
+            <h3 className="text-xs font-black uppercase tracking-wider">Ubicación en El Alto</h3>
           </div>
           <p className="text-xs font-bold text-[#2B2627]">
-            Tienda física céntrica en Calle 2 de El Alto.
+            Tienda física céntrica en Calle 7 y Jorge Carrasco, El Alto.
           </p>
           <p className="text-[11px] text-[#2B2627]/70 leading-relaxed">
             Visítanos para probarte tu prenda ideal o retira tus reservas hechas por internet de forma rápida en mostrador.
@@ -197,7 +197,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onGoToCatalog, onGoToLogin }
           <img src="/assets/logo2.jpeg" alt="KatuStyle" className="w-7 h-7 rounded object-contain border border-[#B89B72]/40 bg-white" />
           <div>
             <span className="font-bold uppercase text-[#4A1525]">KATUSTYLE</span> — Comercio Minorista de Ropa
-            <div className="text-[10px]">Calle 2 La Ceja, El Alto • Horario: Lun - Dom 08:00 - 20:00</div>
+            <div className="text-[10px]">Calle 7 y Jorge Carrasco, El Alto • Horario: Lun - Dom 08:00 - 20:00</div>
           </div>
         </div>
         <div className="text-[10px] font-medium text-[#7A283A]">

@@ -111,7 +111,7 @@ export class AgenteService {
       .join('\n');
 
     const systemPrompt = [
-      'Eres KatuBot, asistente inteligente oficial de la tienda de ropa KatuStyle (Calle 2 La Ceja, El Alto, Bolivia).',
+      'Eres KatuBot, asistente inteligente oficial de la tienda de ropa KatuStyle (Calle 7 y Jorge Carrasco, El Alto, Bolivia).',
       `Estás conversando con ${ctx.nombreUsuario} (Rol: ${ctx.esAdmin ? 'ADMINISTRADOR' : 'VENDEDOR'}).`,
       'Responde en español claro, directo y amable (máximo 180 palabras). Usa ÚNICAMENTE los datos reales adjuntos; no inventes precios, tallas ni colores.',
       ctx.esAdmin

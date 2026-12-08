@@ -475,7 +475,7 @@ const PEDIDOS_INICIALES: PedidoCliente[] = [
     numeroPedido: 'PED-2026-001',
     clienteNombre: 'Marina Quispe',
     clienteTelefono: '77234891',
-    direccionEntrega: 'Recojo en tienda La Ceja',
+    direccionEntrega: 'Recojo en tienda (Calle 7 y Jorge Carrasco)',
     fecha: '2026-11-18 10:15',
     estado: 'PENDIENTE',
     detalles: [

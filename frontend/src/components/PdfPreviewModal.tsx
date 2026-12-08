@@ -70,7 +70,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ data, onClose 
                     KATUSTYLE
                   </span>
                   <span className="text-[10px] text-white/80 block mt-0.5">
-                    Chompas y Poleras — Calle 2 La Ceja, El Alto, La Paz | Cel: 76543210
+                    Chompas y Poleras — Calle 7 y Jorge Carrasco, El Alto, La Paz | Cel: 76543210
                   </span>
                 </div>
               </div>
@@ -148,7 +148,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ data, onClose 
 
                 <div className="border-t border-[#B89B72]/40 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <p className="text-[10px] italic text-[#2B2627]/60">
-                    ¡Gracias por su compra! KatuStyle — Calle 2 La Ceja, El Alto.
+                    ¡Gracias por su compra! KatuStyle — Calle 7 y Jorge Carrasco, El Alto.
                   </p>
                   <div className="text-right font-black text-sm text-[#4A1525] font-mono">
                     TOTAL A PAGAR: Bs. {data.venta.total.toFixed(2)}

@@ -21,7 +21,7 @@ export const generarNotaVentaPDF = (venta: Venta) => {
   doc.setFontSize(8);
   doc.setFont('helvetica', 'normal');
   doc.text('Chompas y Poleras — El Alto', 10, 16);
-  doc.text('Calle 2 La Ceja, El Alto - La Paz, Bolivia | Cel: 76543210', 10, 21);
+  doc.text('Calle 7 y Jorge Carrasco, El Alto - La Paz, Bolivia | Cel: 76543210', 10, 21);
 
   // Recuadro de número de nota
   doc.setFillColor(250, 247, 245); // #FAF7F5
@@ -93,7 +93,7 @@ export const generarNotaVentaPDF = (venta: Venta) => {
   doc.setFontSize(7);
   doc.setFont('helvetica', 'italic');
   doc.setTextColor(100, 116, 139);
-  doc.text('¡Gracias por su compra! KatuStyle — Calle 2 La Ceja, El Alto.', 25, finalY + 12);
+  doc.text('¡Gracias por su compra! KatuStyle — Calle 7 y Jorge Carrasco, El Alto.', 25, finalY + 12);
   doc.text('No se aceptan devoluciones después de 48 hrs. Comprobante interno.', 22, finalY + 16);
 
   // Guardar y descargar

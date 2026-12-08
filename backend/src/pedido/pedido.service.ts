@@ -64,7 +64,7 @@ export class PedidoService {
         idUsuario: idUsuario ?? null,
         clienteNombre: dto.clienteNombre.trim(),
         clienteTelefono: dto.clienteTelefono.trim(),
-        direccionEntrega: dto.direccionEntrega?.trim() || 'Recojo en tienda La Ceja (Calle 2)',
+        direccionEntrega: dto.direccionEntrega?.trim() || 'Recojo en tienda (Calle 7 y Jorge Carrasco)',
         estado: EstadoPedido.PENDIENTE,
         total,
         detalles,

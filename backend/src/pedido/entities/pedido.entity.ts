@@ -34,7 +34,7 @@ export class Pedido {
   @Column({ length: 40 })
   clienteTelefono: string;
 
-  @Column({ length: 180, default: 'Recojo en tienda La Ceja (Calle 2)' })
+  @Column({ length: 180, default: 'Recojo en tienda (Calle 7 y Jorge Carrasco)' })
   direccionEntrega: string;
 
   @CreateDateColumn()

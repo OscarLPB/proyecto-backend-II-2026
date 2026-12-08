@@ -135,7 +135,7 @@ export const POSView: React.FC = () => {
         <div>
           <h1 className="text-lg font-black uppercase tracking-tight text-[#4A1525]">Punto de Venta (POS)</h1>
           <p className="text-xs text-[#2B2627]/60">
-            Registro rápido en mostrador (La Ceja) con descuento de stock y vista previa de nota en PDF
+            Registro rápido en mostrador (Calle 7 y Jorge Carrasco) con descuento de stock y vista previa de nota en PDF
           </p>
         </div>
 

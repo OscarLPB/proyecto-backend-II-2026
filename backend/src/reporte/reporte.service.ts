@@ -21,7 +21,7 @@ export class ReporteService {
     doc
       .fontSize(9)
       .fillColor('#2B2627')
-      .text(`Generado el: ${new Date().toLocaleString('es-BO')} • Calle 2 La Ceja, El Alto`, {
+      .text(`Generado el: ${new Date().toLocaleString('es-BO')} • Calle 7 y Jorge Carrasco, El Alto`, {
         align: 'right',
       });
     doc.moveDown();

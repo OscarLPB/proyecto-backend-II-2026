@@ -22,7 +22,7 @@ export const ClientStoreView: React.FC<ClientStoreViewProps> = ({ currentUser, o
 
   const [clienteNombre, setClienteNombre] = useState(currentUser?.nombre || '');
   const [clienteTelefono, setClienteTelefono] = useState('');
-  const [direccion, setDireccion] = useState('Recojo en tienda La Ceja (Calle 2)');
+  const [direccion, setDireccion] = useState('Recojo en tienda (Calle 7 y Jorge Carrasco)');
   const [pedidoExitoso, setPedidoExitoso] = useState<PedidoCliente | null>(null);
 
   useEffect(() => {
@@ -138,7 +138,7 @@ export const ClientStoreView: React.FC<ClientStoreViewProps> = ({ currentUser, o
             Chompas y Poleras de Temporada
           </h1>
           <p className="text-xs text-[#2B2627]/70 max-w-xl">
-            Selecciona el color de cada prenda para ver su fotografía real, elige tu talla y reserva directo para recoger en Calle 2 La Ceja, El Alto.
+            Selecciona el color de cada prenda para ver su fotografía real, elige tu talla y reserva directo para recoger en Calle 7 y Jorge Carrasco, El Alto.
           </p>
         </div>
 
@@ -305,7 +305,7 @@ export const ClientStoreView: React.FC<ClientStoreViewProps> = ({ currentUser, o
                     Total: <strong className="font-mono text-[#4A1525]">Bs. {pedidoExitoso.total.toFixed(2)}</strong>
                   </p>
                   <p className="text-[#2B2627]/60 text-[11px]">
-                    Su pedido ha sido reservado en el sistema. Puede recogerlo en tienda (Calle 2, La Ceja).
+                    Su pedido ha sido reservado en el sistema. Puede recogerlo en tienda (Calle 7 y Jorge Carrasco).
                   </p>
                   <button
                     onClick={() => {

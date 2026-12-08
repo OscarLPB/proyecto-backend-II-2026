@@ -250,7 +250,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           <h1 className="text-lg font-black tracking-tight text-[#4A1525] uppercase">
             {mode === 'login' ? 'Iniciar Sesión' : mode === 'register' ? 'Registrar Cuenta' : 'Recuperar Cuenta'}
           </h1>
-          <p className="text-xs text-[#2B2627]/60">Tienda de Ropa — Calle 2 La Ceja, El Alto</p>
+          <p className="text-xs text-[#2B2627]/60">Tienda de Ropa — Calle 7 y Jorge Carrasco, El Alto</p>
         </div>
 
         {bloqueadoHasta && (
