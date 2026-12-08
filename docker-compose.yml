@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: katustyle_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-katustyle_db}
+      TZ: America/La_Paz
+      PGTZ: America/La_Paz
+    ports:
+      - "5439:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-katustyle_db}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: katustyle-backend:v1
+    container_name: katustyle_backend
+    init: true
+    environment:
+      PORT: 3001
+      FRONT_URL: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_NAME: ${DB_NAME:-katustyle_db}
+      DB_SSL: "false"
+      DB_SYNC: "true"
+      SEED_ON_START: "true"
+      JWT_SECRET: ${JWT_SECRET:-katustyle_super_secret_jwt_2026}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      BREVO_FROM_MAIL: ${BREVO_FROM_MAIL:-}
+      BREVO_FROM_NAME: ${BREVO_FROM_NAME:-KatuStyle El Alto}
+    ports:
+      - "3001:3001"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_USE_API: "true"
+        VITE_API_URL: http://localhost:3001
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
+    image: katustyle-frontend:v1
+    container_name: katustyle_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:

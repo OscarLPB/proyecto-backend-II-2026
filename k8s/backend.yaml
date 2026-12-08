@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: katustyle-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: katustyle-backend
+  template:
+    metadata:
+      labels:
+        app: katustyle-backend
+    spec:
+      containers:
+        - name: backend
+          image: katustyle-backend:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3001
+          envFrom:
+            - configMapRef:
+                name: katustyle-config
+            - secretRef:
+                name: katustyle-secret
+            - secretRef:
+                name: katustyle-secrets-local
+                optional: true
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3001
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: katustyle-backend
+spec:
+  type: LoadBalancer
+  selector:
+    app: katustyle-backend
+  ports:
+    - port: 3001
+      targetPort: 3001

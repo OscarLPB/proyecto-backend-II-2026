@@ -1,0 +1,16 @@
+# Entornos y secretos locales
+.env
+.env.*
+!.env.example
+k8s/*.local.yaml
+
+# Dependencias y compilación
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# Archivos subidos localmente y sistema
+uploads/
+.DS_Store
