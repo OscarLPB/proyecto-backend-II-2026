@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { FileText, Download, X } from 'lucide-react';
 import type { Prenda, Venta } from '../types';
-import { generarNotaVentaPDF, generarReporteInventarioPDF } from '../utils/pdfGenerator';
 
 type PdfPreviewData =
   | { tipo: 'venta'; venta: Venta; titulo?: string }
@@ -14,15 +13,22 @@ interface PdfPreviewModalProps {
 
 export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ data, onClose }) => {
   const [fechaGeneracion] = useState(() => new Date().toLocaleString('es-BO'));
+  const [descargando, setDescargando] = useState(false);
   if (!data) return null;
 
-  const handleDescargar = () => {
-    if (data.tipo === 'venta') {
-      generarNotaVentaPDF(data.venta);
-    } else {
-      generarReporteInventarioPDF(data.prendas);
+  const handleDescargar = async () => {
+    setDescargando(true);
+    try {
+      const { generarNotaVentaPDF, generarReporteInventarioPDF } = await import('../utils/pdfGenerator');
+      if (data.tipo === 'venta') {
+        generarNotaVentaPDF(data.venta);
+      } else {
+        generarReporteInventarioPDF(data.prendas);
+      }
+      onClose();
+    } finally {
+      setDescargando(false);
     }
-    onClose();
   };
 
   return (
@@ -216,11 +222,12 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ data, onClose 
           </button>
           <button
             type="button"
-            onClick={handleDescargar}
-            className="px-5 py-2 rounded-xl bg-[#7A283A] hover:bg-[#4A1525] text-white text-xs font-bold uppercase flex items-center gap-2 cursor-pointer transition-colors shadow-xs"
+            disabled={descargando}
+            onClick={() => void handleDescargar()}
+            className="px-5 py-2 rounded-xl bg-[#7A283A] hover:bg-[#4A1525] disabled:bg-neutral-400 text-white text-xs font-bold uppercase flex items-center gap-2 cursor-pointer transition-colors shadow-xs"
           >
             <Download className="w-4 h-4 text-[#B89B72]" />
-            <span>Generar y Descargar PDF</span>
+            <span>{descargando ? 'Generando PDF...' : 'Generar y Descargar PDF'}</span>
           </button>
         </div>
       </div>

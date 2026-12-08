@@ -18,6 +18,48 @@ const crearCodigoCaptcha = () => {
   return res;
 };
 
+const evaluarPassword = (pass: string) => {
+  let score = 0;
+  if (pass.length >= 8) score++;
+  if (/[A-Z]/.test(pass)) score++;
+  if (/[0-9]/.test(pass)) score++;
+  if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+  if (pass.length === 0) return { nivel: '', barras: 0, color: '' };
+  if (score <= 1) return { nivel: 'Débil', barras: 1, color: 'bg-red-600' };
+  if (score <= 3) return { nivel: 'Intermedia', barras: 2, color: 'bg-[#B89B72]' };
+  return { nivel: 'Fuerte', barras: 3, color: 'bg-[#7A283A]' };
+};
+
+const MedidorSeguridadPassword: React.FC<{
+  pass: string;
+  fuerza: ReturnType<typeof evaluarPassword>;
+  mostrarHint?: boolean;
+}> = ({ pass, fuerza, mostrarHint = false }) => {
+  if (pass.length === 0) return null;
+  return (
+    <div className="mt-2 space-y-1">
+      <div className="flex justify-between text-[11px]">
+        <span>Seguridad de contraseña:</span>
+        <span className="font-bold text-[#4A1525]">{fuerza.nivel}</span>
+      </div>
+      <div className="flex gap-1 h-1.5 w-full bg-[#FAF7F5] rounded overflow-hidden">
+        {[1, 2, 3].map((paso) => (
+          <div
+            key={paso}
+            className={`h-full transition-all ${fuerza.barras >= paso ? `${fuerza.color} w-1/3` : 'w-0'}`}
+          />
+        ))}
+      </div>
+      {mostrarHint && (
+        <p className="text-[10px] text-[#2B2627]/60">
+          Mínimo 8 caracteres, mayúscula, número y símbolo.
+        </p>
+      )}
+    </div>
+  );
+};
+
 export const AuthView: React.FC<AuthViewProps> = ({
   initialMode = 'login',
   onLoginSuccess,
@@ -90,19 +132,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
     return () => clearInterval(interval);
   }, [bloqueadoHasta]);
-
-  const evaluarPassword = (pass: string) => {
-    let score = 0;
-    if (pass.length >= 8) score++;
-    if (/[A-Z]/.test(pass)) score++;
-    if (/[0-9]/.test(pass)) score++;
-    if (/[^A-Za-z0-9]/.test(pass)) score++;
-
-    if (pass.length === 0) return { nivel: '', barras: 0, color: '' };
-    if (score <= 1) return { nivel: 'Débil', barras: 1, color: 'bg-red-600' };
-    if (score <= 3) return { nivel: 'Intermedia', barras: 2, color: 'bg-[#B89B72]' };
-    return { nivel: 'Fuerte', barras: 3, color: 'bg-[#7A283A]' };
-  };
 
   const fuerza = evaluarPassword(regPassword);
   const fuerzaReset = evaluarPassword(newPass);
@@ -437,22 +466,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 className="w-full p-2.5 rounded-lg border border-[#B89B72]/60 focus:outline-none focus:border-[#7A283A]"
               />
 
-              {regPassword.length > 0 && (
-                <div className="mt-2 space-y-1">
-                  <div className="flex justify-between text-[11px]">
-                    <span>Seguridad de contraseña:</span>
-                    <span className="font-bold text-[#4A1525]">{fuerza.nivel}</span>
-                  </div>
-                  <div className="flex gap-1 h-1.5 w-full bg-[#FAF7F5] rounded overflow-hidden">
-                    <div className={`h-full transition-all ${fuerza.barras >= 1 ? `${fuerza.color} w-1/3` : 'w-0'}`} />
-                    <div className={`h-full transition-all ${fuerza.barras >= 2 ? `${fuerza.color} w-1/3` : 'w-0'}`} />
-                    <div className={`h-full transition-all ${fuerza.barras === 3 ? `${fuerza.color} w-1/3` : 'w-0'}`} />
-                  </div>
-                  <p className="text-[10px] text-[#2B2627]/60">
-                    Mínimo 8 caracteres, mayúscula, número y símbolo.
-                  </p>
-                </div>
-              )}
+              <MedidorSeguridadPassword pass={regPassword} fuerza={fuerza} mostrarHint />
             </div>
 
             {useApi && (
@@ -541,19 +555,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     placeholder="Mínimo 8 caracteres"
                     className="w-full p-2.5 rounded-lg border border-[#B89B72]/60 focus:outline-none focus:border-[#7A283A]"
                   />
-                  {newPass.length > 0 && (
-                    <div className="mt-2 space-y-1">
-                      <div className="flex justify-between text-[11px]">
-                        <span>Seguridad de contraseña:</span>
-                        <span className="font-bold text-[#4A1525]">{fuerzaReset.nivel}</span>
-                      </div>
-                      <div className="flex gap-1 h-1.5 w-full bg-[#FAF7F5] rounded overflow-hidden">
-                        <div className={`h-full transition-all ${fuerzaReset.barras >= 1 ? `${fuerzaReset.color} w-1/3` : 'w-0'}`} />
-                        <div className={`h-full transition-all ${fuerzaReset.barras >= 2 ? `${fuerzaReset.color} w-1/3` : 'w-0'}`} />
-                        <div className={`h-full transition-all ${fuerzaReset.barras === 3 ? `${fuerzaReset.color} w-1/3` : 'w-0'}`} />
-                      </div>
-                    </div>
-                  )}
+                  <MedidorSeguridadPassword pass={newPass} fuerza={fuerzaReset} />
                 </div>
                 <button
                   type="submit"

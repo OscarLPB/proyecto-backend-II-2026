@@ -48,6 +48,18 @@ function mapPrendaFromApi(raw: any): Prenda {
   };
 }
 
+function mapDetalleItem(d: any): DetalleVenta {
+  return {
+    prendaId: String(d.idPrenda ?? d.prendaId),
+    nombrePrenda: d.nombrePrenda,
+    talla: d.talla,
+    color: d.color,
+    cantidad: Number(d.cantidad),
+    precioUnitario: Number(d.precioUnitario),
+    subtotal: Number(d.subtotal),
+  };
+}
+
 function mapVentaFromApi(raw: any): Venta {
   return {
     id: String(raw.idVenta ?? raw.id),
@@ -57,15 +69,7 @@ function mapVentaFromApi(raw: any): Venta {
     clienteNombre: raw.clienteNombre,
     clienteDocumento: raw.clienteDocumento || undefined,
     metodoPago: raw.metodoPago,
-    detalles: (raw.detalles || []).map((d: any) => ({
-      prendaId: String(d.idPrenda ?? d.prendaId),
-      nombrePrenda: d.nombrePrenda,
-      talla: d.talla,
-      color: d.color,
-      cantidad: Number(d.cantidad),
-      precioUnitario: Number(d.precioUnitario),
-      subtotal: Number(d.subtotal),
-    })),
+    detalles: (raw.detalles || []).map(mapDetalleItem),
     total: Number(raw.total),
   };
 }
@@ -79,15 +83,7 @@ function mapPedidoFromApi(raw: any): PedidoCliente {
     direccionEntrega: raw.direccionEntrega,
     fecha: raw.fecha ? new Date(raw.fecha).toLocaleString('es-BO') : '',
     estado: raw.estado,
-    detalles: (raw.detalles || []).map((d: any) => ({
-      prendaId: String(d.idPrenda ?? d.prendaId),
-      nombrePrenda: d.nombrePrenda,
-      talla: d.talla,
-      color: d.color,
-      cantidad: Number(d.cantidad),
-      precioUnitario: Number(d.precioUnitario),
-      subtotal: Number(d.subtotal),
-    })),
+    detalles: (raw.detalles || []).map(mapDetalleItem),
     total: Number(raw.total),
   };
 }
