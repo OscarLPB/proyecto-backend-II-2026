@@ -108,6 +108,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
     setForgotStep(1);
     setErrorMsg(null);
     setForgotMsg(null);
+    generarCaptcha();
     setTurnstileToken(null);
     turnstileRef.current?.reset();
   };
@@ -141,14 +142,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
     setErrorMsg(null);
     if (bloqueadoHasta) return;
 
-    if (useApi) {
-      if (!turnstileToken) {
-        setErrorMsg('Completa la verificación de seguridad Turnstile.');
-        return;
-      }
-    } else if (captchaInput.trim().toUpperCase() !== captchaCode.toUpperCase()) {
+    if (captchaInput.trim().toUpperCase() !== captchaCode) {
       setErrorMsg('Código de verificación incorrecto.');
       generarCaptcha();
+      return;
+    }
+    if (useApi && !turnstileToken) {
+      setErrorMsg('Completa la verificación de seguridad Turnstile.');
       return;
     }
 
@@ -160,6 +160,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
       const msg = (err as Error).message;
       if (useApi) {
         setErrorMsg(msg);
+        generarCaptcha();
         turnstileRef.current?.reset();
         setTurnstileToken(null);
       } else {
@@ -186,6 +187,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
       setErrorMsg('La contraseña es muy débil. Incluya mayúsculas, números o símbolos.');
       return;
     }
+    if (captchaInput.trim().toUpperCase() !== captchaCode) {
+      setErrorMsg('Código de verificación incorrecto.');
+      generarCaptcha();
+      return;
+    }
     if (useApi && !turnstileToken) {
       setErrorMsg('Completa la verificación de seguridad Turnstile.');
       return;
@@ -205,6 +211,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
       }, 600);
     } catch (err) {
       setErrorMsg((err as Error).message);
+      generarCaptcha();
       turnstileRef.current?.reset();
       setTurnstileToken(null);
     } finally {
@@ -271,6 +278,36 @@ export const AuthView: React.FC<AuthViewProps> = ({
     setErrorMsg(null);
   };
 
+  const bloqueCaptcha = (
+    <div className="rounded-xl border border-[#B89B72]/50 p-3 space-y-2 bg-[#FAF7F5]">
+      <div className="flex justify-between items-center">
+        <span className="font-bold uppercase text-[#4A1525]">Verificación CAPTCHA</span>
+        <button
+          type="button"
+          onClick={generarCaptcha}
+          className="text-[11px] underline text-[#7A283A] hover:text-[#4A1525] cursor-pointer"
+        >
+          Cambiar código
+        </button>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <div className="rounded-lg border border-[#7A283A]/40 bg-white px-4 py-2 font-mono font-bold tracking-widest text-base text-[#7A283A] select-none line-through">
+          {captchaCode}
+        </div>
+        <input
+          type="text"
+          required
+          value={captchaInput}
+          onChange={(e) => setCaptchaInput(e.target.value)}
+          disabled={mode === 'login' && !!bloqueadoHasta}
+          placeholder="Escriba el código"
+          className="flex-1 p-2 rounded-lg border border-[#B89B72]/60 bg-white uppercase font-mono text-center focus:outline-none focus:border-[#7A283A]"
+        />
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-[75vh] w-full flex items-center justify-center p-2 sm:p-4">
       <div className="w-full max-w-md bg-white rounded-2xl border border-[#B89B72]/50 p-6 sm:p-8 space-y-6 shadow-md text-[#2B2627]">
@@ -332,7 +369,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               />
             </div>
 
-            {useApi ? (
+            {useApi && (
               <div className="flex justify-center py-1">
                 <Turnstile
                   ref={turnstileRef}
@@ -342,35 +379,9 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   onError={() => setTurnstileToken(null)}
                 />
               </div>
-            ) : (
-              <div className="rounded-xl border border-[#B89B72]/50 p-3 space-y-2 bg-[#FAF7F5]">
-                <div className="flex justify-between items-center">
-                  <span className="font-bold uppercase text-[#4A1525]">Verificación CAPTCHA</span>
-                  <button
-                    type="button"
-                    onClick={generarCaptcha}
-                    className="text-[11px] underline text-[#7A283A] hover:text-[#4A1525] cursor-pointer"
-                  >
-                    Cambiar código
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div className="rounded-lg border border-[#7A283A]/40 bg-white px-4 py-2 font-mono font-bold tracking-widest text-base text-[#7A283A] select-none line-through">
-                    {captchaCode}
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    value={captchaInput}
-                    onChange={(e) => setCaptchaInput(e.target.value)}
-                    disabled={!!bloqueadoHasta}
-                    placeholder="Escriba el código"
-                    className="flex-1 p-2 rounded-lg border border-[#B89B72]/60 bg-white uppercase font-mono text-center focus:outline-none focus:border-[#7A283A]"
-                  />
-                </div>
-              </div>
             )}
+
+            {bloqueCaptcha}
 
             {!useApi && (
               <div className="flex justify-between text-[11px] text-[#2B2627]/70">
@@ -480,6 +491,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 />
               </div>
             )}
+
+            {bloqueCaptcha}
 
             <button
               type="submit"
