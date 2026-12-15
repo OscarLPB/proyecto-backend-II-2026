@@ -264,20 +264,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
     }
   };
 
-  const cargarDemo = (rol: 'admin' | 'vendedor' | 'cliente') => {
-    if (rol === 'admin') {
-      setEmail('admin@katustyle.com');
-      setPassword('Admin123*');
-    } else if (rol === 'vendedor') {
-      setEmail('vendedor@katustyle.com');
-      setPassword('Ventas2026*');
-    } else {
-      setEmail('cliente@gmail.com');
-      setPassword('Cliente123*');
-    }
-    setErrorMsg(null);
-  };
-
   const bloqueCaptcha = (
     <div className="rounded-xl border border-[#B89B72]/50 p-3 space-y-2 bg-[#FAF7F5]">
       <div className="flex justify-between items-center">
@@ -415,22 +401,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#B89B72]/40 p-2.5 bg-[#FAF7F5] text-[10px] space-y-1">
-              <p className="font-bold text-[#4A1525] uppercase">Cuentas de acceso rápido:</p>
-              <div className="flex gap-2">
-                <button type="button" onClick={() => cargarDemo('admin')} className="underline text-[#7A283A] font-semibold cursor-pointer">
-                  Admin
-                </button>
-                <span>•</span>
-                <button type="button" onClick={() => cargarDemo('vendedor')} className="underline text-[#7A283A] font-semibold cursor-pointer">
-                  Vendedor
-                </button>
-                <span>•</span>
-                <button type="button" onClick={() => cargarDemo('cliente')} className="underline text-[#7A283A] font-semibold cursor-pointer">
-                  Cliente
-                </button>
-              </div>
-            </div>
+            
           </form>
         )}
 
