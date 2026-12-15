@@ -307,6 +307,23 @@ export const ClientStoreView: React.FC<ClientStoreViewProps> = ({ currentUser, o
                   <p className="text-[#2B2627]/60 text-[11px]">
                     Su pedido ha sido reservado en el sistema. Puede recogerlo en tienda (Calle 7 y Jorge Carrasco).
                   </p>
+                  <div className="mx-auto max-w-[220px] rounded-xl border border-[#B89B72]/50 bg-[#FAF7F5] p-3 space-y-2">
+                    <p className="text-[10px] font-bold uppercase text-[#4A1525]">Paga con QR</p>
+                    <img
+                      src="/assets/qr-pago.png"
+                      alt="Código QR para pagar en KatuStyle"
+                      className="w-full rounded-lg bg-white"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    <p className="text-[10px] text-[#2B2627]/70">
+                      Monto a pagar: <strong className="font-mono">Bs. {pedidoExitoso.total.toFixed(2)}</strong>
+                    </p>
+                    <p className="text-[10px] text-[#2B2627]/60">
+                      Escanea desde la app de tu banco y presenta tu comprobante de pago en tienda al recoger el pedido.
+                    </p>
+                  </div>
                   <button
                     onClick={() => {
                       setPedidoExitoso(null);
